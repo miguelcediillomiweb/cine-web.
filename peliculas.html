@@ -3,43 +3,156 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#10131b">
-  <title>Película de la semana</title>
+  <meta name="theme-color" content="#080a12">
+  <title>C.E.D.I.L.L.O bot | Cine</title>
   <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100vh; background: #10131b; color: #f5f6fa; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
-    header { padding: 22px 16px; text-align: center; background: #171c28; border-bottom: 1px solid #293144; }
-    header h1 { margin: 0; font-size: clamp(1.35rem, 4vw, 2rem); }
-    header p { margin: 7px 0 0; color: #aeb8ca; font-size: .95rem; }
-    main { width: min(760px, calc(100% - 28px)); margin: 28px auto; }
-    .panel { padding: 18px; background: #191f2d; border: 1px solid #2b354a; border-radius: 18px; box-shadow: 0 14px 40px #0005; }
-    .eyebrow { margin: 0 0 8px; color: #9fb4ff; font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
-    h2 { margin: 0 0 16px; font-size: 1.2rem; }
-    .telegram-post { width: 100%; min-height: 160px; display: flex; justify-content: center; overflow: hidden; border-radius: 12px; background: #fff; }
-    .telegram-post iframe { max-width: 100% !important; }
-    .fallback { display: block; margin: 16px auto 0; width: fit-content; padding: 11px 17px; border-radius: 999px; background: #2aabee; color: white; font-weight: 700; text-decoration: none; }
-    .note { margin: 14px 2px 0; color: #aeb8ca; font-size: .82rem; line-height: 1.5; text-align: center; }
-    footer { padding: 10px 16px 28px; color: #7f8ba1; text-align: center; font-size: .78rem; }
+    :root{color-scheme:dark;--bg:#080a12;--text:#f6f7fb;--muted:#aab2c4}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:radial-gradient(ellipse at 50% -15%,#252c49 0,#101426 35%,var(--bg) 72%);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+    header{text-align:center;padding:54px 18px 30px}
+    .mark{display:inline-block;color:#9ba9ff;font-size:.75rem;font-weight:900;letter-spacing:.28em;margin-bottom:14px}
+    h1{font-size:clamp(2rem,7vw,4.1rem);line-height:1.02;margin:0;text-transform:uppercase;letter-spacing:-.045em;text-shadow:0 0 28px #7284ff66}
+    .greeting{font-size:clamp(1rem,3vw,1.25rem);margin:16px 0 0;color:#e3e7f5}
+    .intro{width:min(760px,calc(100% - 34px));margin:10px auto 30px;text-align:center;color:var(--muted);line-height:1.7}
+    .intro strong{color:#fff}
+    main{width:min(1120px,calc(100% - 30px));margin:0 auto 50px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+    .movie{--glow:#43eaff;position:relative;padding:2px;border-radius:23px;background:conic-gradient(from var(--angle,0deg),transparent 0 12%,var(--glow),#fff 18%,transparent 28% 48%,var(--glow),transparent 62% 80%,var(--glow));animation:orbit 5s linear infinite;box-shadow:0 0 22px color-mix(in srgb,var(--glow) 25%,transparent)}
+    .movie:nth-child(2){--glow:#bd68ff;animation-duration:6s}
+    .movie:nth-child(3){--glow:#ffb347;animation-duration:4.5s}
+    @property --angle{syntax:"<angle>";initial-value:0deg;inherits:false}
+    @keyframes orbit{to{--angle:360deg}}
+    .inner{height:100%;border-radius:21px;background:linear-gradient(155deg,#1a2033,#0d111e 70%);padding:17px;display:flex;flex-direction:column;gap:13px}
+    .poster{aspect-ratio:16/9;border-radius:14px;display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 45%,#35436a,#11182b 58%,#090c16);border:1px solid #ffffff17}
+    .poster:before,.poster:after{content:"";position:absolute;border:1px solid #ffffff17;border-radius:50%;width:180px;height:180px;transform:rotate(-25deg) scaleX(1.7)}
+    .poster:after{width:120px;height:120px}
+    .poster span{font-size:clamp(2.5rem,7vw,4rem);filter:drop-shadow(0 0 18px #fff7);z-index:1}
+    .movie:nth-child(2) .poster{background:radial-gradient(circle at 50% 55%,#4c2d72,#171329 62%,#090c16)}
+    .movie:nth-child(3) .poster{background:radial-gradient(circle at 50% 45%,#70472b,#24172a 62%,#090c16)}
+    .tag{font-size:.68rem;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:var(--glow)}
+    h2{font-size:1.25rem;margin:0;min-height:2.7em}
+    .quality{font-size:.78rem;color:#b7c0d2;margin-top:-5px}
+    .actions{display:grid;gap:10px;margin-top:auto}
+    .btn{border:0;border-radius:12px;min-height:47px;padding:12px 14px;font:800 .9rem inherit;cursor:pointer;text-decoration:none;text-align:center;display:flex;align-items:center;justify-content:center;gap:8px;color:#080a12;background:var(--glow);box-shadow:0 7px 22px color-mix(in srgb,var(--glow) 22%,transparent);transition:transform .25s,filter .25s}
+    .btn:hover{filter:brightness(1.15);transform:translateY(-2px)}
+    .btn:active{transform:scale(.96) rotate(-1deg)}
+    .btn.secondary{background:#252d43;color:#f5f7ff;border:1px solid #ffffff20;box-shadow:none}
+    .btn:disabled{opacity:.42;cursor:not-allowed;transform:none}
+    .player{display:none;width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}
+    .player.active{display:block}
+    video{width:100%;height:100%;display:block;background:#000}
+    .hint{font-size:.75rem;color:#8994aa;line-height:1.45;margin:0;text-align:center}
+    .closing{width:min(900px,calc(100% - 34px));margin:0 auto 34px;text-align:center;color:#d7dced;line-height:1.7}
+    .closing strong{color:#fff}
+    footer{text-align:center;padding:25px 18px 34px;border-top:1px solid #ffffff12;color:#aab2c4;font-size:.83rem;line-height:1.8}
+    footer .brand{color:#fff;font-weight:900;letter-spacing:.12em}
+    footer .slogan{color:#91a2ff;font-weight:750;margin-top:8px}
+    @media(max-width:850px){main{grid-template-columns:1fr;max-width:520px}.inner{padding:16px}h2{min-height:0}.poster{aspect-ratio:16/8}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
   </style>
 </head>
 <body>
   <header>
-    <h1>🎬 Cine en línea</h1>
-    <p>Disfruta la película directamente desde esta página</p>
+    <span class="mark">C.E.D.I.L.L.O BOT PRESENTA</span>
+    <h1>Gracias por tu visita</h1>
+    <p class="greeting" id="greeting">¡Que disfrutes tu visita! 🍿</p>
   </header>
-  <main>
-    <section class="panel">
-      <p class="eyebrow">Película disponible</p>
-      <h2>Reproducir película</h2>
-      <div class="telegram-post" id="telegram-post">
-        <!-- Para cambiar la película, sustituye cedillobot/256 por canal/numero-del-mensaje -->
-        <script async src="https://telegram.org/js/telegram-widget.js?22"
-          data-telegram-post="cedillobot/256" data-width="100%"></script>
+  <p class="intro">Tu que te resistes a usar mi app sin comerciales y quieres aún usar tu app con comerciales, <strong>disfruta de esto sin tanto problema.</strong></p>
+
+  <main aria-label="Reproductores de películas">
+    <article class="movie">
+      <div class="inner">
+        <div class="poster" aria-hidden="true"><span>🥊</span></div>
+        <span class="tag">Acción</span>
+        <h2>Street Fighters</h2>
+        <div class="player" id="player-0"><video id="video-0" controls playsinline preload="metadata"></video></div>
+        <div class="actions">
+          <button class="btn" type="button" onclick="playMovie(0)">▶ Ver aquí</button>
+          <a class="btn secondary" id="download-0" href="#" download aria-disabled="true">↓ Descargar para transmitir a tu TV</a>
+        </div>
+        <p class="hint" id="hint-0">El enlace del video se agregará cuando lo compartas.</p>
       </div>
-      <a class="fallback" href="https://t.me/cedillobot/256" target="_blank" rel="noopener">Abrir publicación en Telegram Web</a>
-      <p class="note">Si el reproductor no aparece o el vídeo no se puede reproducir en tu navegador, utiliza el botón para abrir la publicación original. No necesitas instalar Telegram; puedes continuar desde el navegador.</p>
-    </section>
+    </article>
+
+    <article class="movie">
+      <div class="inner">
+        <div class="poster" aria-hidden="true"><span>🐋</span></div>
+        <span class="tag">Aventura</span>
+        <h2>Dentro de la ballena</h2>
+        <div class="player" id="player-1"><video id="video-1" controls playsinline preload="metadata"></video></div>
+        <div class="actions">
+          <button class="btn" type="button" onclick="playMovie(1)">▶ Ver aquí</button>
+          <a class="btn secondary" id="download-1" href="#" download aria-disabled="true">↓ Descargar para transmitir a tu TV</a>
+        </div>
+        <p class="hint" id="hint-1">El enlace del video se agregará cuando lo compartas.</p>
+      </div>
+    </article>
+
+    <article class="movie">
+      <div class="inner">
+        <div class="poster" aria-hidden="true"><span>🎞️</span></div>
+        <span class="tag">Próximo estreno</span>
+        <h2>Estreno Dooms Dany</h2>
+        <p class="quality">Calidad cine · Imagen optimizada para una buena visualización</p>
+        <div class="player" id="player-2"><video id="video-2" controls playsinline preload="metadata"></video></div>
+        <div class="actions">
+          <button class="btn" type="button" onclick="playMovie(2)">▶ Ver aquí</button>
+          <a class="btn secondary" id="download-2" href="#" download aria-disabled="true">↓ Descargar para transmitir a tu TV</a>
+        </div>
+        <p class="hint" id="hint-2">El enlace del estreno se agregará cuando lo compartas.</p>
+      </div>
+    </article>
   </main>
-  <footer>Reproductor integrado mediante el widget oficial de Telegram.</footer>
+
+  <p class="closing"><strong>¡Gracias por acompañarme!</strong> Prepara tus palomitas y disfruta la función. 🍿</p>
+  <footer>
+    <div class="brand">C. E. D. I. L. L. O bot</div>
+    <div>Todos los derechos reservados.</div>
+    <div class="slogan">Cámbiate ya y deja de pagar tus plataformas de streaming.</div>
+  </footer>
+
+  <script>
+    // Cuando compartas los enlaces, se colocan aquí: video = reproducción directa (MP4/HLS compatible);
+    // descarga = enlace directo al archivo descargable. Por ahora quedan vacíos.
+    const movies = [
+      { video: "", descarga: "" },
+      { video: "", descarga: "" },
+      { video: "", descarga: "" }
+    ];
+
+    const now = new Date();
+    const hour = now.getHours();
+    const greeting = hour < 12 ? "¡Buenos días! ☀️" : hour < 19 ? "¡Buenas tardes! 🌤️" : "¡Buenas noches! 🌙";
+    document.getElementById("greeting").textContent = greeting + " ¡Que disfrutes tu visita! 🍿";
+
+    function playMovie(index) {
+      const movie = movies[index];
+      const player = document.getElementById("player-" + index);
+      const video = document.getElementById("video-" + index);
+      if (!movie.video) {
+        document.getElementById("hint-" + index).textContent = "Próximamente: falta agregar el enlace de reproducción.";
+        return;
+      }
+      video.src = movie.video;
+      player.classList.add("active");
+      video.play().catch(() => {
+        document.getElementById("hint-" + index).textContent = "Presiona reproducir dentro del video para comenzar.";
+      });
+      player.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    movies.forEach((movie, index) => {
+      const link = document.getElementById("download-" + index);
+      if (movie.descarga) {
+        link.href = movie.descarga;
+        link.removeAttribute("aria-disabled");
+      } else {
+        link.addEventListener("click", event => {
+          event.preventDefault();
+          document.getElementById("hint-" + index).textContent = "Próximamente: falta agregar el enlace de descarga.";
+        });
+      }
+    });
+  </script>
 </body>
 </html>
