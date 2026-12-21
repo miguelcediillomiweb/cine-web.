@@ -40,7 +40,7 @@
     .btn:disabled{opacity:.42;cursor:not-allowed;transform:none}
     .player{display:none;width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}
     .player.active{display:block}
-    video{width:100%;height:100%;display:block;background:#000}
+    video,.player iframe{width:100%;height:100%;display:block;background:#000;border:0}
     .hint{font-size:.75rem;color:#8994aa;line-height:1.45;margin:0;text-align:center}
     .closing{width:min(900px,calc(100% - 34px));margin:0 auto 34px;text-align:center;color:#d7dced;line-height:1.7}
     .closing strong{color:#fff}
@@ -65,12 +65,12 @@
         <div class="poster" aria-hidden="true"><span>🥊</span></div>
         <span class="tag">Acción</span>
         <h2>Street Fighters</h2>
-        <div class="player" id="player-0"><video id="video-0" controls playsinline preload="metadata"></video></div>
+        <div class="player" id="player-0"><iframe id="video-0" title="Reproductor de película" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
         <div class="actions">
           <button class="btn" type="button" onclick="playMovie(0)">▶ Ver aquí</button>
           <a class="btn secondary" id="download-0" href="#" download aria-disabled="true">↓ Descargar para transmitir a tu TV</a>
         </div>
-        <p class="hint" id="hint-0">El enlace del video se agregará cuando lo compartas.</p>
+        <p class="hint" id="hint-0">Video conectado desde Google Drive.</p>
       </div>
     </article>
 
@@ -79,12 +79,12 @@
         <div class="poster" aria-hidden="true"><span>🐋</span></div>
         <span class="tag">Aventura</span>
         <h2>Dentro de la ballena</h2>
-        <div class="player" id="player-1"><video id="video-1" controls playsinline preload="metadata"></video></div>
+        <div class="player" id="player-1"><iframe id="video-1" title="Reproductor de película" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
         <div class="actions">
           <button class="btn" type="button" onclick="playMovie(1)">▶ Ver aquí</button>
           <a class="btn secondary" id="download-1" href="#" download aria-disabled="true">↓ Descargar para transmitir a tu TV</a>
         </div>
-        <p class="hint" id="hint-1">El enlace del video se agregará cuando lo compartas.</p>
+        <p class="hint" id="hint-1">Video conectado desde Google Drive.</p>
       </div>
     </article>
 
@@ -92,14 +92,14 @@
       <div class="inner">
         <div class="poster" aria-hidden="true"><span>🎞️</span></div>
         <span class="tag">Próximo estreno</span>
-        <h2>Estreno Dooms Dany</h2>
+        <h2>Estreno Dooms Day</h2>
         <p class="quality">Calidad cine · Imagen optimizada para una buena visualización</p>
-        <div class="player" id="player-2"><video id="video-2" controls playsinline preload="metadata"></video></div>
+        <div class="player" id="player-2"><iframe id="video-2" title="Reproductor de película" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
         <div class="actions">
           <button class="btn" type="button" onclick="playMovie(2)">▶ Ver aquí</button>
           <a class="btn secondary" id="download-2" href="#" download aria-disabled="true">↓ Descargar para transmitir a tu TV</a>
         </div>
-        <p class="hint" id="hint-2">El enlace del estreno se agregará cuando lo compartas.</p>
+        <p class="hint" id="hint-2">Estreno conectado desde Google Drive.</p>
       </div>
     </article>
   </main>
@@ -112,12 +112,11 @@
   </footer>
 
   <script>
-    // Cuando compartas los enlaces, se colocan aquí: video = reproducción directa (MP4/HLS compatible);
-    // descarga = enlace directo al archivo descargable. Por ahora quedan vacíos.
+    // Videos alojados en Google Drive.
     const movies = [
-      { video: "", descarga: "" },
-      { video: "", descarga: "" },
-      { video: "", descarga: "" }
+      { video: "https://drive.google.com/file/d/1sAJv1IkokPgszRlt5MOJqUOuxmwoEKdK/preview", descarga: "https://drive.google.com/uc?export=download&id=1sAJv1IkokPgszRlt5MOJqUOuxmwoEKdK" },
+      { video: "https://drive.google.com/file/d/1e6TOCLb0CYj1vIu7smf29CMsZt3Asgg0/preview", descarga: "https://drive.google.com/uc?export=download&id=1e6TOCLb0CYj1vIu7smf29CMsZt3Asgg0" },
+      { video: "https://drive.google.com/file/d/1J6uNTvS9EN3MndWdpHEDDrtwRPz6lNHd/preview", descarga: "https://drive.google.com/uc?export=download&id=1J6uNTvS9EN3MndWdpHEDDrtwRPz6lNHd" }
     ];
 
     const now = new Date();
@@ -128,16 +127,9 @@
     function playMovie(index) {
       const movie = movies[index];
       const player = document.getElementById("player-" + index);
-      const video = document.getElementById("video-" + index);
-      if (!movie.video) {
-        document.getElementById("hint-" + index).textContent = "Próximamente: falta agregar el enlace de reproducción.";
-        return;
-      }
-      video.src = movie.video;
+      const frame = document.getElementById("video-" + index);
+      frame.src = movie.video;
       player.classList.add("active");
-      video.play().catch(() => {
-        document.getElementById("hint-" + index).textContent = "Presiona reproducir dentro del video para comenzar.";
-      });
       player.scrollIntoView({ behavior: "smooth", block: "center" });
     }
 
