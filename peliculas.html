@@ -92,7 +92,7 @@
       <div class="inner">
         <div class="poster" aria-hidden="true"><span>🎞️</span></div>
         <span class="tag">Próximo estreno</span>
-        <h2>Estreno Dooms Day</h2>
+        <h2>Estreno: Dooms Day</h2>
         <p class="quality">Calidad cine · Imagen optimizada para una buena visualización</p>
         <div class="player" id="player-2"><iframe id="video-2" title="Reproductor de película" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
         <div class="actions">
@@ -114,9 +114,9 @@
   <script>
     // Videos alojados en Google Drive.
     const movies = [
-      { video: "https://drive.google.com/file/d/1sAJv1IkokPgszRlt5MOJqUOuxmwoEKdK/preview", descarga: "https://drive.google.com/uc?export=download&id=1sAJv1IkokPgszRlt5MOJqUOuxmwoEKdK" },
-      { video: "https://drive.google.com/file/d/1e6TOCLb0CYj1vIu7smf29CMsZt3Asgg0/preview", descarga: "https://drive.google.com/uc?export=download&id=1e6TOCLb0CYj1vIu7smf29CMsZt3Asgg0" },
-      { video: "https://drive.google.com/file/d/1J6uNTvS9EN3MndWdpHEDDrtwRPz6lNHd/preview", descarga: "https://drive.google.com/uc?export=download&id=1J6uNTvS9EN3MndWdpHEDDrtwRPz6lNHd" }
+      { video: "https://drive.google.com/file/d/1sAJv1IkokPgszRlt5MOJqUOuxmwoEKdK/preview", descarga: "https://drive.usercontent.google.com/download?export=download&confirm=t&id=1sAJv1IkokPgszRlt5MOJqUOuxmwoEKdK" },
+      { video: "https://drive.google.com/file/d/1e6TOCLb0CYj1vIu7smf29CMsZt3Asgg0/preview", descarga: "https://drive.usercontent.google.com/download?export=download&confirm=t&id=1e6TOCLb0CYj1vIu7smf29CMsZt3Asgg0" },
+      { video: "https://drive.google.com/file/d/1J6uNTvS9EN3MndWdpHEDDrtwRPz6lNHd/preview", descarga: "https://drive.usercontent.google.com/download?export=download&confirm=t&id=1J6uNTvS9EN3MndWdpHEDDrtwRPz6lNHd" }
     ];
 
     const now = new Date();
@@ -126,17 +126,16 @@
 
     function playMovie(index) {
       const movie = movies[index];
-      const player = document.getElementById("player-" + index);
-      const frame = document.getElementById("video-" + index);
-      frame.src = movie.video;
-      player.classList.add("active");
-      player.scrollIntoView({ behavior: "smooth", block: "center" });
+      // Abrir Drive directamente evita bloqueos de iframes en algunos navegadores Android.
+      window.open(movie.video, "_blank", "noopener,noreferrer");
     }
 
     movies.forEach((movie, index) => {
       const link = document.getElementById("download-" + index);
       if (movie.descarga) {
         link.href = movie.descarga;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
         link.removeAttribute("aria-disabled");
       } else {
         link.addEventListener("click", event => {
