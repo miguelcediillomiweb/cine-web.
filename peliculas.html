@@ -126,8 +126,11 @@
 
     function playMovie(index) {
       const movie = movies[index];
-      // Abrir Drive directamente evita bloqueos de iframes en algunos navegadores Android.
-      window.open(movie.video, "_blank", "noopener,noreferrer");
+      // Abrir el reproductor de Drive en una ventana amplia, sin limitarlo a la tarjeta.
+      const w = window.open(movie.video, "_blank");
+      if (w) {
+        try { w.focus(); } catch (e) {}
+      }
     }
 
     movies.forEach((movie, index) => {
